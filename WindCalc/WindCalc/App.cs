@@ -79,6 +79,18 @@ namespace WindCalc
                                "Data also auto-refreshes every 7 days at startup.",
                     iconFile:  "Setup.png");
 
+                // ── Site panel ────────────────────────────────────────────────
+                RibbonPanel sitePanel = application.CreateRibbonPanel(TabName, "Site");
+
+                AddLargeButton(sitePanel,
+                    name:      "Vicinity\nMap",
+                    className: "WindCalc.Commands.UpdateVicinityMapCommand",
+                    tooltip:   "Download a Google road map of the Project Address\n" +
+                               "(zoom 17, red pin, no business pins) and update the\n" +
+                               "VICINITY MAP view at 5.75\" wide.\n" +
+                               "Needs the API key in %APPDATA%\\CCorp\\RevitBridge\\gmaps.key.",
+                    iconFile:  "VicinityMap.png");
+
                 // ── Labeling panel ────────────────────────────────────────────
                 RibbonPanel labelPanel = application.CreateRibbonPanel(TabName, "Labeling");
 
